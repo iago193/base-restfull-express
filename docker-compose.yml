@@ -1,0 +1,22 @@
+# docker-compose.yml
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: bolao-postgres
+
+    restart: always
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres@123
+      POSTGRES_DB: bolao_copa
+
+    ports:
+      - '5432:5432'
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
